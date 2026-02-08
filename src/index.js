@@ -20,7 +20,7 @@ const app = express();
 app.use(
   cors({
     origin: (process.env.CORS_ALLOWLIST || "").split(","),
-    // credentials: true,
+    credentials: true,
   }),
 );
 
