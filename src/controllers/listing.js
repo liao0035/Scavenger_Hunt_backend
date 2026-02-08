@@ -24,6 +24,10 @@ const create = async (req, res, next) => {
       data: newListing,
     });
   } catch (error) {
+    console.error("--- Google Cloud Upload Error ---");
+    console.log(JSON.stringify(error, null, 2));
+    console.log(error.message);
+    console.error("---------------------------------");
     next(error);
   }
 };
