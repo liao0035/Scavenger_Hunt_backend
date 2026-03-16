@@ -14,11 +14,11 @@ authRouter.get("/google", (req, res, next) => {
     state = Buffer.from(JSON.stringify({ redirect_url })).toString("base64");
   }
 
-  passport.authenticate("google", { scope: ["profile"], state })(
-    req,
-    res,
-    next
-  );
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+    state,
+    prompt: "select_account",
+  })(req, res, next);
 });
 
 authRouter.get(
@@ -28,7 +28,7 @@ authRouter.get(
     failureRedirect: "/login",
     session: false,
   }),
-  authController.callback
+  authController.callback,
 );
 
 module.exports = authRouter;
