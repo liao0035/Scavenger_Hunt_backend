@@ -4,7 +4,7 @@
   "description": "ScavengerHunt",
   "main": "index.js",
   "repository": "https://github.com/acun0009/w2025-final-backend",
-  "author": "atlas + remi",
+  "author": "Remi",
   "license": "MIT",
   "dependencies": {
     "@google-cloud/storage": "^7.16.0",
