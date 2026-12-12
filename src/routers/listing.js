@@ -6,11 +6,17 @@ const sanitizeBody = require("../middleware/sanitizeBody");
 const validObjectId = require("../middleware/validObjectId");
 const addImages = require("../middleware/addImages");
 const validateListing = require("../middleware/validateListing");
+const isAuthenticated = require("../middleware/isAuthenticated");
 const addFormData = multer();
 
 const router = Router();
 
+// Public route: guests can browse the listing list without logging in
 router.get("/", listingController.getAll);
+
+// Every route below this line requires a valid token
+router.use(isAuthenticated);
+
 router.get("/mine", listingController.getMine);
 
 router.get("/:id", validObjectId, listingController.getById);

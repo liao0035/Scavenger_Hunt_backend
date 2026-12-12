@@ -9,7 +9,6 @@ const compression = require("compression");
 
 const { errorHandler } = require("./middleware/errors");
 const { connect } = require("./models/db");
-const isAuthenticated = require("./middleware/isAuthenticated");
 const router = require("./routers/listing");
 const authRouter = require("./routers/auth");
 const logger = require("./util/logger");
@@ -33,7 +32,7 @@ app.use(express.json());
 app.use(morgan("tiny"));
 
 app.use("/auth", authRouter);
-app.use("/api/listing", isAuthenticated, router);
+app.use("/api/listing", router);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 4000;
